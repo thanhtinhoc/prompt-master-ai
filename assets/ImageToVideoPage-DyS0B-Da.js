@@ -1,0 +1,1 @@
+import{t as e}from"./VideoStudio-B8z6taNH.js";import{M as t}from"./index-DHpHpA_h.js";var n=t();function r(){return n.jsx(e,{i2v:!0})}export{r as default};

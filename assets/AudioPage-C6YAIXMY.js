@@ -1,0 +1,1 @@
+import{l as e,n as t}from"./configs-CkurNksd.js";import{M as n}from"./index-DHpHpA_h.js";var r=n();function i(){return r.jsx(e,{cfg:t})}export{i as default};

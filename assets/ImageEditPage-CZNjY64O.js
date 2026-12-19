@@ -1,0 +1,1 @@
+import{t as e}from"./ImageStudio-DXYEqWto.js";import{M as t}from"./index-DHpHpA_h.js";var n=t();function r(){return n.jsx(e,{mode:`edit`})}export{r as default};

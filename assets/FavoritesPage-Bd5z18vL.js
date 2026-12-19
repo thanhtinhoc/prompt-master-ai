@@ -1,0 +1,1 @@
+import{t as e}from"./HistoryList-fseWcnOd.js";import{M as t}from"./index-DHpHpA_h.js";var n=t();function r(){return n.jsx(e,{favoritesOnly:!0})}export{r as default};
