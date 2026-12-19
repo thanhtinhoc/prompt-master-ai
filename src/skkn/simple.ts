@@ -104,7 +104,7 @@ export function simpleTodo(p0: SkknProject): { text: string; required: boolean }
   const task = simpleTaskOf(p);
   const out: { text: string; required: boolean }[] = [];
   if (task !== 'ideate' && !p.title.trim()) out.push({ text: 'Nhập tên sáng kiến.', required: true });
-  if ((task === 'upgrade' || task === 'council') && !p.draft.trim()) out.push({ text: 'Dán bài SKKN cần sửa / cần chấm.', required: true });
+  if ((task === 'upgrade' || task === 'council') && !p.draft.trim()) out.push({ text: 'Tải tệp Word/PDF hoặc dán bài SKKN cần sửa / cần chấm.', required: true });
   if (!p.info.level?.trim()) out.push({ text: 'Chọn cấp học.', required: false });
   if (task === 'write' && !p.solutions.length) out.push({ text: 'Ghi các giải pháp bạn đã làm để AI viết được toàn bài (chưa có thì AI chỉ lập đề cương).', required: false });
   if (task === 'write' && p.solutions.length && simpleStatus(p) !== 'planned' && !p.info.resultsText?.trim()) out.push({ text: 'Ghi kết quả thật nếu có (AI sẽ để chỗ trống, không tự bịa số liệu).', required: false });

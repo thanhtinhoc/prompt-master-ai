@@ -86,7 +86,7 @@ Gợi ý được chọn theo quy tắc cài sẵn trong ứng dụng, chạy of
 Trang SKKN mở ở chế độ **Đơn giản**, gồm 3 bước trên cùng một màn hình:
 
 1. **Bạn cần làm gì?** Chọn một trong 4 việc: Gợi ý tên sáng kiến · Viết SKKN từ tên đã có · Sửa, nâng cấp bài đã viết · Nhờ AI chấm, phản biện.
-2. **Điền vài thông tin chính.** Chỉ cần tên sáng kiến (hoặc dán bài cũ). Cấp học, môn và vị trí công tác được tự nhận từ tên, ví dụ "lớp 4 … phân số" → Tiểu học, Toán. Nếu muốn AI viết toàn bài, ghi thêm các giải pháp (mỗi dòng một giải pháp) và kết quả thật nếu có.
+2. **Điền vài thông tin chính.** Chỉ cần tên sáng kiến. Khi sửa hoặc nhờ chấm, bấm **Chọn tệp Word hoặc PDF** (hoặc kéo thả tệp) để đưa bài vào; ứng dụng đọc chữ ngay trên máy, không gửi tệp đi đâu. Tệp .doc (Word cũ) cần "Lưu thành" .docx trước. PDF dạng ảnh scan không đọc được chữ. Cấp học, môn và vị trí công tác được tự nhận từ tên, ví dụ "lớp 4 … phân số" → Tiểu học, Toán. Nếu muốn AI viết toàn bài, ghi thêm các giải pháp (mỗi dòng một giải pháp) và kết quả thật nếu có.
    - Chưa ghi giải pháp: AI chỉ lập đề cương, không viết như thể đã làm xong.
    - Chọn "Mới dự kiến, chưa làm": AI viết thành kế hoạch và ô kết quả được ẩn đi.
 3. **Gửi cho AI.** Bấm ChatGPT / Gemini / Claude ở khung Câu lệnh, rồi nhấn Ctrl + V và Enter.

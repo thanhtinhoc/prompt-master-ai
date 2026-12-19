@@ -28,7 +28,7 @@ Dữ liệu dùng trong kiểm thử NLS là **dữ liệu giả lập, ghi rõ 
 
 ## 3. Kiểm thử đầu-cuối – `npm run e2e` (Playwright + Chromium, trên bản build production)
 
-**Kết quả: 19/19 đạt.** (Thêm kịch bản SKKN đơn giản: không hiện 9 bước; chỉ nhập tên + giải pháp là có câu lệnh; chọn "dự kiến" thì câu lệnh ghi DỰ KIẾN và ẩn ô kết quả; chuyển sang chế độ đầy đủ được.) (Kịch bản mới: chỉ nhập chủ đề ở trang Giáo dục → 6 mục tự chọn đi vào câu lệnh, tắt gợi ý thì câu lệnh không còn dùng gợi ý; ảnh phong cảnh tự chọn 24mm, 16:9.) Kết quả chi tiết được ghi vào `e2e-report.json` mỗi lần chạy.
+**Kết quả: 20/20 đạt.** (Thêm kịch bản tải tệp Word và PDF tiếng Việt vào SKKN đơn giản → chữ được đọc trên máy và đi vào câu lệnh, tệp sau thay tệp trước khi người dùng xác nhận. Kịch bản SKKN đơn giản: không hiện 9 bước; chỉ nhập tên + giải pháp là có câu lệnh; chọn "dự kiến" thì câu lệnh ghi DỰ KIẾN và ẩn ô kết quả; chuyển sang chế độ đầy đủ được.) (Kịch bản mới: chỉ nhập chủ đề ở trang Giáo dục → 6 mục tự chọn đi vào câu lệnh, tắt gợi ý thì câu lệnh không còn dùng gợi ý; ảnh phong cảnh tự chọn 24mm, 16:9.) Kết quả chi tiết được ghi vào `e2e-report.json` mỗi lần chạy.
 
 | # | Kịch bản | Kết quả |
 |---|---|---|

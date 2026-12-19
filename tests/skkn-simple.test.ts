@@ -56,7 +56,7 @@ describe('SKKN – chế độ đơn giản', () => {
   it('báo việc bắt buộc còn thiếu', () => {
     expect(simpleTodo(setSimpleTask(createSkknProject(), 'write')).some((t) => t.required && /tên sáng kiến/i.test(t.text))).toBe(true);
     const up = { ...setSimpleTask(createSkknProject(), 'upgrade'), title: TITLE };
-    expect(simpleTodo(up).some((t) => t.required && /Dán bài/.test(t.text))).toBe(true);
+    expect(simpleTodo(up).some((t) => t.required && /Tải tệp Word\/PDF hoặc dán bài/.test(t.text))).toBe(true);
     expect(simpleTodo({ ...up, draft: 'Nội dung' }).some((t) => t.required)).toBe(false);
     expect(simpleTodo(setSimpleTask(createSkknProject(), 'ideate')).some((t) => t.required)).toBe(false);
   });

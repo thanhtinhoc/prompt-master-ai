@@ -1,5 +1,9 @@
-import { useMemo } from 'react';
-import { AlertCircle, CheckCircle2, Lock, Send } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { AlertCircle, CheckCircle2, FileText, Loader2, Lock, Send, Upload, X } from 'lucide-react';
+import { detectKind, extractFile } from '../../docs/extract';
+import { confirmDialog } from '../../ui/confirm';
+import { FileButton } from '../../ui/FileButton';
+import { toast } from '../../ui/toast';
 import type { SkknProject } from '../../skkn/model';
 import {
   applySimpleSolutions, setSimpleTask, SIMPLE_LEVELS, SIMPLE_STATUS, SIMPLE_TASKS, simplePrompt, simpleStatus, simpleSuggestions,
@@ -21,6 +25,30 @@ export function SimpleMode({ p, up, onFull }: { p: SkknProject; up: Up; onFull: 
   const setInfo = (k: string, val: string) => up((o) => ({ ...o, info: { ...o.info, [k]: val } }));
   const status = simpleStatus(p);
   const auto = (v: string | undefined) => (v ? `Tự động: ${v}` : undefined);
+  const [reading, setReading] = useState(false);
+  const [drag, setDrag] = useState(false);
+
+  /** Đọc tệp Word / PDF ngay trên máy, đưa chữ vào ô "Dán bài". Không tải lên đâu cả. */
+  const readDraft = async (files: File[]) => {
+    const file = files[0];
+    if (!file) return;
+    const kind = detectKind(file.name, file.type);
+    if (!['docx', 'pdf', 'txt', 'doc'].includes(kind)) { toast(`Chỉ nhận tệp Word (.docx) hoặc PDF. "${file.name}" không đọc được.`, 'warn', 5000); return; }
+    if (p.draft.trim() && !(await confirmDialog(`Ô bài viết đang có nội dung. Thay bằng nội dung của tệp "${file.name}"?`, { confirmLabel: 'Thay bằng tệp mới' }))) return;
+    setReading(true);
+    try {
+      const ex = await extractFile(file, file.name);
+      const text = ex.text.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+      if (!text) { toast(ex.warnings[0] ?? `Không đọc được chữ trong tệp "${file.name}".`, 'warn', 8000); return; }
+      up((o) => ({ ...o, draft: text, info: { ...o.info, draftFile: file.name } }));
+      toast(`Đã đọc "${file.name}" (${text.length.toLocaleString('vi-VN')} ký tự). Tệp chỉ được đọc trên máy bạn.`, 'ok', 5000);
+      for (const w of ex.warnings) toast(w, 'warn', 7000);
+    } catch (e) {
+      toast(`Không đọc được tệp: ${(e as Error).message}`, 'err', 6000);
+    } finally {
+      setReading(false);
+    }
+  };
 
   return (
     <Workspace
@@ -87,9 +115,31 @@ export function SimpleMode({ p, up, onFull }: { p: SkknProject; up: Up; onFull: 
               )}
 
               {(task === 'upgrade' || task === 'council') && (
-                <Field label={task === 'upgrade' ? 'Dán bài SKKN cần sửa' : 'Dán bài SKKN cần chấm'} required>
-                  <TextArea rows={8} value={p.draft} onChange={(draft) => up((o) => ({ ...o, draft }))} placeholder="Mở tệp Word, bấm Ctrl + A rồi Ctrl + C, sau đó bấm vào đây và Ctrl + V" />
-                </Field>
+                <div className="space-y-2">
+                  <div
+                    onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
+                    onDragLeave={() => setDrag(false)}
+                    onDrop={(e) => { e.preventDefault(); setDrag(false); readDraft(Array.from(e.dataTransfer.files)); }}
+                    className={cx('flex flex-col items-center gap-2 rounded-xl border-2 border-dashed p-4 text-center transition', drag ? 'border-primary bg-primary/10' : 'border-line bg-panel2')}
+                  >
+                    <FileText size={26} className="text-primary" />
+                    <p className="text-sm font-medium">{task === 'upgrade' ? 'Tải bài SKKN cần sửa' : 'Tải bài SKKN cần chấm'} <span className="text-err">*</span></p>
+                    <FileButton variant="primary" accept=".docx,.pdf,.doc,.txt" icon={reading ? <Loader2 size={15} className="animate-spin" /> : <Upload size={15} />} onFiles={readDraft}>
+                      {reading ? 'Đang đọc tệp…' : 'Chọn tệp Word hoặc PDF'}
+                    </FileButton>
+                    <p className="text-xs text-muted">hoặc kéo thả tệp vào đây. Tệp chỉ được đọc trên máy bạn, không gửi đi đâu.</p>
+                    {p.draft.trim() && p.info.draftFile && (
+                      <p className="flex items-center gap-1.5 text-xs text-ok">
+                        <CheckCircle2 size={13} /> Đã đọc: <b>{p.info.draftFile}</b> ({p.draft.length.toLocaleString('vi-VN')} ký tự)
+                        <button type="button" aria-label="Xóa nội dung đã đọc" className="ml-1 text-muted hover:text-err" onClick={() => up((o) => ({ ...o, draft: '', info: { ...o.info, draftFile: '' } }))}><X size={13} /></button>
+                      </p>
+                    )}
+                  </div>
+                  <Field label={p.draft.trim() ? 'Nội dung đã đọc (sửa được)' : 'Hoặc dán nội dung bài vào đây'}>
+                    <TextArea rows={p.draft.trim() ? 8 : 4} value={p.draft} onChange={(draft) => up((o) => ({ ...o, draft }))} placeholder="Mở tệp Word, bấm Ctrl + A rồi Ctrl + C, sau đó bấm vào đây và Ctrl + V" />
+                  </Field>
+                  <p className="text-[11px] text-muted">Tệp .doc (Word cũ) cần mở bằng Word và “Lưu thành” .docx trước. PDF dạng ảnh scan không đọc được chữ — hãy dùng bản Word.</p>
+                </div>
               )}
             </div>
           </Card>

@@ -182,6 +182,31 @@ await test('SKKN đơn giản: 3 bước, chỉ nhập tên + giải pháp là c
   await page.getByRole('navigation', { name: 'Tiến trình SKKN' }).waitFor();
 });
 
+await test('SKKN đơn giản: tải tệp Word / PDF bài cần sửa → đọc chữ ngay trên máy, đưa vào câu lệnh', async () => {
+  await page.getByRole('button', { name: 'Đơn giản', exact: true }).click();
+  await page.getByRole('button', { name: /Sửa, nâng cấp bài đã viết/ }).click();
+  const box = page.getByRole('textbox', { name: /Hoặc dán nội dung|Nội dung đã đọc/ });
+  if ((await box.inputValue()).trim()) { await box.fill(''); }
+  // Word
+  await page.locator('input[type=file][accept=".docx,.pdf,.doc,.txt"]').setInputFiles(formPath);
+  await page.getByText(/Đã đọc: mau-bao-cao-kiem-thu\.docx/).waitFor({ timeout: 15000 });
+  let a = await page.getByLabel('Prompt dùng ngay').inputValue();
+  assert(a.includes('I. ĐẶT VẤN ĐỀ') && a.includes('III. HIỆU QUẢ') && /BẢN HIỆN TẠI/.test(a), 'Nội dung tệp Word chưa vào câu lệnh');
+  // PDF có lớp chữ tiếng Việt (tạo bằng Chromium)
+  const pp = await browser.newPage();
+  await pp.setContent('<html><body style="font-family:sans-serif"><h1>ĐƠN YÊU CẦU CÔNG NHẬN SÁNG KIẾN</h1><p>Kính gửi: Hội đồng xét và công nhận sáng kiến (tài liệu kiểm thử).</p></body></html>');
+  const pdfPath = join(tmp, 'don-yeu-cau-kiem-thu.pdf');
+  writeFileSync(pdfPath, await pp.pdf());
+  await pp.close();
+  await page.locator('input[type=file][accept=".docx,.pdf,.doc,.txt"]').setInputFiles(pdfPath);
+  const ok = page.getByRole('button', { name: 'Thay bằng tệp mới' });
+  await ok.waitFor({ timeout: 5000 });
+  await ok.click();
+  await page.getByText(/Đã đọc: don-yeu-cau-kiem-thu\.pdf/).waitFor({ timeout: 15000 });
+  a = await page.getByLabel('Prompt dùng ngay').inputValue();
+  assert(/ĐƠN YÊU CẦU CÔNG NHẬN SÁNG KIẾN/.test(a) && /Hội đồng xét và công nhận/.test(a) && !a.includes('III. HIỆU QUẢ'), 'Nội dung PDF chưa thay vào câu lệnh');
+});
+
 await test('SKKN PRO: chọn nhu cầu, nhập tên, tải biểu mẫu, nhận diện và KHÓA cấu trúc', async () => {
   await page.goto(`${BASE}#/skkn`);
   await page.waitForSelector('main h1');
