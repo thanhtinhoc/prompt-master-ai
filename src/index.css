@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+@import '@fontsource/be-vietnam-pro/vietnamese-400.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-500.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-600.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-700.css';
+@import '@fontsource/be-vietnam-pro/latin-400.css';
+@import '@fontsource/be-vietnam-pro/latin-500.css';
+@import '@fontsource/be-vietnam-pro/latin-600.css';
+@import '@fontsource/be-vietnam-pro/latin-700.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --color-bg: var(--c-bg);
+  --color-panel: var(--c-panel);
+  --color-panel2: var(--c-panel2);
+  --color-line: var(--c-line);
+  --color-fg: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-primary: var(--c-primary);
+  --color-primary-fg: var(--c-primary-fg);
+  --color-accent: var(--c-accent);
+  --color-ok: var(--c-ok);
+  --color-warn: var(--c-warn);
+  --color-err: var(--c-err);
+}
+
+:root {
+  --c-bg: #f4f6fb;
+  --c-panel: #ffffff;
+  --c-panel2: #eef1f8;
+  --c-line: #dbe1ee;
+  --c-fg: #131a2e;
+  --c-muted: #5a6482;
+  --c-primary: #2f62e8;
+  --c-primary-fg: #ffffff;
+  --c-accent: #7457e6;
+  --c-ok: #12875a;
+  --c-warn: #b26a00;
+  --c-err: #c9303c;
+  color-scheme: light;
+}
+
+.dark {
+  --c-bg: #0a0f1e;
+  --c-panel: #10172b;
+  --c-panel2: #151e37;
+  --c-line: #232e4f;
+  --c-fg: #e5e9f6;
+  --c-muted: #929cbd;
+  --c-primary: #5f8dff;
+  --c-primary-fg: #0a0f1e;
+  --c-accent: #ab98ff;
+  --c-ok: #3ccf91;
+  --c-warn: #f2b14c;
+  --c-err: #ff6b77;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-line) transparent;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--c-primary) 30%, transparent);
+}
+
+.input {
+  @apply w-full rounded-lg border border-line bg-panel px-3 py-2 text-sm text-fg outline-none transition placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/20;
+}
+
+textarea.input {
+  @apply leading-relaxed;
+  resize: vertical;
+}
+
+.prompt-view {
+  @apply whitespace-pre-wrap break-words font-sans text-[13.5px] leading-relaxed;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.anim-in {
+  animation: fade-up 0.22s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-in {
+    animation: none;
+  }
+}

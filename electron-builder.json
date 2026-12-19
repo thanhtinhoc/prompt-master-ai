@@ -1,0 +1,33 @@
+{
+  "appId": "vn.promptmaster.ai",
+  "productName": "PROMPT MASTER AI",
+  "copyright": "PROMPT MASTER AI",
+  "directories": {
+    "app": "build/desktop-app",
+    "output": "release",
+    "buildResources": "build"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*",
+    "package.json",
+    "!**/node_modules/**/*"
+  ],
+  "asar": true,
+  "afterPack": "scripts/after-pack.cjs",
+  "win": {
+    "target": [
+      {
+        "target": "portable",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "icon": "build/icon.ico",
+    "signAndEditExecutable": false
+  },
+  "portable": {
+    "artifactName": "PromptMasterAI-KhongCanCai-${version}.exe"
+  }
+}
