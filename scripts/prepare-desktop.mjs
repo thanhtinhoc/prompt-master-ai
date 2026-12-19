@@ -1,6 +1,7 @@
 // Chuẩn bị thư mục build/desktop-app: chỉ gồm giao diện đã build + mã Electron, không kèm node_modules.
 import { cpSync, rmSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
-const root = new URL('..', import.meta.url).pathname;
+import { fileURLToPath } from 'node:url';
+const root = fileURLToPath(new URL('..', import.meta.url));
 const out = `${root}build/desktop-app`;
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
