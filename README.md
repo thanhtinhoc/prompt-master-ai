@@ -62,6 +62,11 @@ npm run build
 
 Thư mục `dist/` là website tĩnh hoàn chỉnh, đưa lên hosting tĩnh nào cũng chạy.
 
+## Tải về và dùng ngay
+
+- **Dùng trên web (cả điện thoại):** https://thanhtinhoc.github.io/prompt-master-ai/
+- **Tải bản cài Windows:** https://github.com/thanhtinhoc/prompt-master-ai/releases/latest
+
 ## Bản cài đặt cho Windows
 
 | Tệp | Cách dùng |

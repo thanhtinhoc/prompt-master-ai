@@ -7,7 +7,7 @@
 Kho mã đã có sẵn tệp `.github/workflows/deploy.yml`.
 
 1. Tạo kho (repository) trên GitHub và đẩy toàn bộ mã nguồn lên nhánh `main`.
-2. Vào **Settings → Pages**, mục **Build and deployment → Source**, chọn **GitHub Actions**.
+2. Vào **Settings → Pages**, mục **Build and deployment → Source**, chọn **Deploy from a branch**, nhánh `gh-pages`, thư mục `/ (root)` (thường GitHub tự chọn sẵn).
 3. Mỗi lần đẩy mã lên `main`, GitHub sẽ tự chạy `npm ci`, `npm test`, `npm run build` và đăng thư mục `dist/`.
 4. Địa chỉ website hiện trong tab **Actions** (bước deploy) hoặc trong **Settings → Pages**, dạng `https://<tên-tài-khoản>.github.io/<tên-kho>/`.
 

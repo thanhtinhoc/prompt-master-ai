@@ -1,0 +1,32 @@
+name: Bản cài đặt Windows
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: node scripts/prepare-desktop.mjs
+      - run: npx electron-builder --win nsis portable --config electron-builder.json --publish never
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v1.0.0' }}
+          name: PROMPT MASTER AI ${{ github.ref_type == 'tag' && github.ref_name || 'v1.0.0' }}
+          body_path: docs/RELEASE_NOTES.md
+          files: |
+            release/PromptMasterAI-CaiDat-*.exe
+            release/PromptMasterAI-KhongCanCai-*.exe
