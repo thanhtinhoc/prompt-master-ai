@@ -158,9 +158,34 @@ const formPath = join(tmp, 'mau-bao-cao-kiem-thu.docx');
 writeFileSync(formPath, formDocx);
 const TITLE = 'Một số biện pháp rèn kỹ năng đọc hiểu cho học sinh lớp 3A';
 
+await test('SKKN đơn giản: 3 bước, chỉ nhập tên + giải pháp là có câu lệnh; không biến "dự kiến" thành "đã làm"', async () => {
+  await page.goto(`${BASE}#/skkn`);
+  await page.getByText('Bạn cần làm gì?').waitFor({ timeout: 10000 });
+  assert(!(await page.getByRole('navigation', { name: 'Tiến trình SKKN' }).count()), 'Chế độ đơn giản không được hiện 9 bước');
+  await page.getByRole('button', { name: /Viết SKKN từ tên đã có/ }).click();
+  const name = 'Một số biện pháp giúp học sinh lớp 4 học tốt phân số';
+  await page.getByRole('textbox', { name: 'Tên sáng kiến' }).fill(name);
+  await page.waitForTimeout(300);
+  let a = await page.getByLabel('Prompt dùng ngay').inputValue();
+  assert(a.includes(name) && /Tiểu học/.test(a) && /Toán/.test(a), 'Câu lệnh chưa có tên / cấp học / môn tự nhận');
+  assert(/CHƯA viết như thể|KHÔNG viết như thể/i.test(a), 'Chưa có giải pháp mà không ở dạng lập đề cương');
+  await page.getByRole('textbox', { name: /Các giải pháp bạn đã làm/ }).fill('Dùng trò chơi khi khởi động\nPhiếu bài tập phân hóa 3 mức');
+  await page.waitForTimeout(300);
+  a = await page.getByLabel('Prompt dùng ngay').inputValue();
+  assert(/Giải pháp 2: Phiếu bài tập phân hóa 3 mức — TRẠNG THÁI: ĐÃ THỰC HIỆN/.test(a), 'Giải pháp chưa vào câu lệnh');
+  await page.getByRole('combobox', { name: 'Các giải pháp này' }).selectOption('planned');
+  await page.waitForTimeout(300);
+  a = await page.getByLabel('Prompt dùng ngay').inputValue();
+  assert(/TRẠNG THÁI: DỰ KIẾN/.test(a) && !/TRẠNG THÁI: ĐÃ THỰC HIỆN/.test(a), 'Trạng thái dự kiến chưa đúng');
+  assert(!(await page.getByRole('textbox', { name: /Kết quả đạt được/ }).count()), 'Giải pháp dự kiến không được có ô kết quả');
+  await page.getByRole('button', { name: 'Đầy đủ', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Tiến trình SKKN' }).waitFor();
+});
+
 await test('SKKN PRO: chọn nhu cầu, nhập tên, tải biểu mẫu, nhận diện và KHÓA cấu trúc', async () => {
   await page.goto(`${BASE}#/skkn`);
   await page.waitForSelector('main h1');
+  await page.getByRole('button', { name: 'Đầy đủ', exact: true }).click();
   await page.getByRole('button', { name: /Viết theo biểu mẫu tải lên/ }).click();
   await page.getByRole('button', { name: /Tên sáng kiến/ }).first().click();
   await page.getByRole('textbox', { name: 'Tên sáng kiến', exact: true }).fill(TITLE);

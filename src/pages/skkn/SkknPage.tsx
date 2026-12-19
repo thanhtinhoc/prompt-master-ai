@@ -4,6 +4,8 @@ import type { SimilarityReport } from '../../analysis/similarity';
 import { checkEvidence, detectConflicts, missingInfo } from '../../skkn/checks';
 import { createSkknProject, STEPS, type SkknProject } from '../../skkn/model';
 import { useSkkn } from '../../skkn/store';
+import { usePersistent } from '../../lib/usePersistent';
+import { SimpleMode } from './SimpleMode';
 import { uid } from '../../lib/text';
 import { FileButton } from '../../ui/FileButton';
 import { confirmDialog } from '../../ui/confirm';
@@ -37,6 +39,7 @@ export default function SkknPage() {
   const [webExcerpt, setWebExcerpt] = useState('');
   const [report, setReport] = useState<SimilarityReport | null>(null);
   const [rename, setRename] = useState<string | null>(null);
+  const [mode, setMode] = usePersistent<'simple' | 'full'>('skkn.mode', 'simple');
 
   const prompt = useMemo(() => (p ? resolvePrompt(promptKey, p, { ideaCount, webExcerpt }) : null), [p, promptKey, ideaCount, webExcerpt]);
   const issues = useMemo(() => (p ? { missing: missingInfo(p), conflicts: [...detectConflicts(p), ...checkEvidence(p).filter((x) => x.severity === 'error')] } : null), [p]);
@@ -83,19 +86,29 @@ export default function SkknPage() {
       <PageHeader
         icon={<Award size={20} />}
         title="SKKN PRO – Trợ lý sáng kiến kinh nghiệm"
-        description="Dữ liệu và tài liệu chỉ lưu trên thiết bị. Ứng dụng tạo câu lệnh cục bộ; bạn tự gửi sang nền tảng AI và dán kết quả về. Tên sáng kiến và biểu mẫu đã khóa không bao giờ bị tự thay đổi."
+        description={mode === 'simple' ? '3 bước: chọn việc cần làm → điền vài ô → gửi cho AI. Dữ liệu chỉ lưu trên máy bạn; tên sáng kiến không bao giờ bị tự thay đổi.' : 'Dữ liệu và tài liệu chỉ lưu trên thiết bị. Ứng dụng tạo câu lệnh cục bộ; bạn tự gửi sang nền tảng AI và dán kết quả về. Tên sáng kiến và biểu mẫu đã khóa không bao giờ bị tự thay đổi.'}
         actions={
           <div className="flex flex-wrap items-center gap-1.5">
+            <div role="group" aria-label="Chế độ" className="flex rounded-lg border border-line p-0.5">
+              {(['simple', 'full'] as const).map((m) => (
+                <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={cx('rounded-md px-2.5 py-1 text-xs', mode === m ? 'bg-primary text-white' : 'text-muted hover:text-fg')}>
+                  {m === 'simple' ? 'Đơn giản' : 'Đầy đủ'}
+                </button>
+              ))}
+            </div>
             <Select value={p.id} onChange={(id) => { select(id); setReport(null); }} options={list.map((x) => ({ value: x.id, label: x.name }))} aria-label="Chọn dự án SKKN" />
             <IconButton label="Đổi tên dự án" onClick={() => setRename(p.name)}><Pencil size={15} /></IconButton>
             <IconButton label="Dự án SKKN mới" onClick={() => { create(`Sáng kiến ${list.length + 1}`); setReport(null); }}><FolderPlus size={15} /></IconButton>
+            {mode === 'full' && <>
             <IconButton label="Nhân bản dự án" onClick={() => { const copy = { ...structuredClone(p), id: uid('sk_'), name: `${p.name} (bản sao)`, docs: [] }; create(copy.name, copy); toast('Đã nhân bản (không gồm tài liệu tải lên).'); }}><Copy size={15} /></IconButton>
             <FileButton size="sm" variant="ghost" accept=".json" icon={<Upload size={14} />} onFiles={importJson}>Nhập</FileButton>
             <IconButton label="Xóa dự án" onClick={async () => { if (await confirmDialog(`Xóa dự án "${p.name}" cùng toàn bộ tài liệu đã tải lên? Không thể hoàn tác.`, { danger: true, confirmLabel: 'Xóa dự án' })) { await remove(p.id, true); setReport(null); } }}><Trash2 size={15} /></IconButton>
+            </>}
           </div>
         }
       />
 
+      {mode === 'simple' ? <SimpleMode p={p} up={update} onFull={() => setMode('full')} /> : <>
       <nav aria-label="Tiến trình SKKN" className="mb-4 overflow-x-auto">
         <ol className="flex min-w-max gap-1">
           {STEPS.map((s, i) => {
@@ -148,6 +161,7 @@ export default function SkknPage() {
           </div>
         }
       />
+      </>}
       <Modal open={rename !== null} onClose={() => setRename(null)} title="Đổi tên dự án" footer={<><Button onClick={() => setRename(null)}>Hủy</Button><Button variant="primary" onClick={() => { if (rename?.trim()) update((o) => ({ ...o, name: rename.trim() })); setRename(null); }}>Lưu</Button></>}>
         <TextInput value={rename ?? ''} onChange={setRename} aria-label="Tên dự án" />
         <p className="mt-2 text-xs text-muted">Đây là tên dự án để quản lý, không phải tên sáng kiến.</p>

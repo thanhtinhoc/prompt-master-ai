@@ -100,7 +100,7 @@ npm test
 npm run build && npm run e2e
 ```
 
-`npm test` chạy 156 bài kiểm thử đơn vị (Vitest). `npm run e2e` chạy 18 kịch bản đầu-cuối trên bản build bằng Chromium (Playwright). Kịch bản E2E cần Playwright và Chromium đã được cài trên máy.
+`npm test` chạy 164 bài kiểm thử đơn vị (Vitest). `npm run e2e` chạy 19 kịch bản đầu-cuối trên bản build bằng Chromium (Playwright). Kịch bản E2E cần Playwright và Chromium đã được cài trên máy.
 
 ## Công nghệ
 

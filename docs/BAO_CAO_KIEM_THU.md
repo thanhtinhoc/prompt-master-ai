@@ -11,7 +11,7 @@ Ngày chạy: 18/12/2026. Môi trường: Linux, Node.js 22, Chromium (Playwrigh
 
 ## 2. Kiểm thử đơn vị – `npm test` (Vitest)
 
-**Kết quả: 156/156 đạt** (7 tệp kiểm thử).
+**Kết quả: 164/164 đạt** (8 tệp kiểm thử).
 
 | Tệp | Số bài | Nội dung chính |
 |---|---|---|
@@ -21,13 +21,14 @@ Ngày chạy: 18/12/2026. Môi trường: Linux, Node.js 22, Chromium (Playwrigh
 | `docs.test.ts` | 17 | Đọc DOCX; nhận diện cấu trúc (mục, hướng dẫn, giới hạn, bảng, chữ ký); chèn vào mẫu Word gốc (các phần khác của tệp giữ nguyên từng byte, giữ lề và màu, báo đề mục không khớp); kiểm tra tuân thủ cấu trúc; so sánh tương đồng (sao chép, diễn đạt lại, loại trừ đề mục biểu mẫu, lặp ý nội bộ); số liệu (không chia cho 0, %, mâu thuẫn, nhận xét sai số liệu, biểu đồ SVG) |
 | `skkn.test.ts` | 20 | Mặc định bật 8 khóa tên và 20 yêu cầu văn phong; **không bao giờ tự đổi tên**; câu lệnh chứa biểu mẫu đã khóa; không bịa số liệu / minh chứng / kết quả kiểm tra đạo văn; phát hiện "Turnitin", "100% nguyên bản", minh chứng không có, giải pháp dự kiến mô tả như đã làm; quản lý minh chứng MC; phiếu chấm không mặc định điểm tối đa; ẩn thông tin cá nhân trong câu lệnh rà soát web; chia giai đoạn khi quá dài |
 | `suggest.test.ts` | 15 | Gợi ý tốt nhất: nhận diện lớp/cấp học/môn (có dấu và không dấu); so khớp nguyên từ và giữ dấu ("Mù Cang Chải" không bị hiểu là "chai"); không gợi ý thông tin thực tế (cơ quan, căn cứ, bộ sách, yêu cầu cần đạt); mọi giá trị gợi ý cho ảnh/video đều nằm trong danh sách lựa chọn; không ghi đè lựa chọn của người dùng; video TikTok 9:16; ảnh → video giữ phong cách gốc |
+| `skkn-simple.test.ts` | 8 | SKKN chế độ đơn giản: tự nhận cấp học/môn/vị trí từ tên nhưng không ghi đè dữ liệu người dùng; chưa có giải pháp thì chỉ lập đề cương; mỗi dòng một giải pháp, giữ chi tiết đã nhập ở chế độ đầy đủ; chuyển sang "dự kiến" thì xóa kết quả, không còn mâu thuẫn; báo mục bắt buộc còn thiếu; bài dán vào được đưa vào câu lệnh nâng cấp/phản biện, tên giữ nguyên |
 | `nls.test.ts` | 19 | Trích ứng viên mã (luôn ở trạng thái chưa xác minh); nhập CSV, từ chối mã sai định dạng; phát hiện xung đột nguồn; trùng tệp SHA-256; lớp 3 → chỉ CB1, lớp 4 → chỉ CB2; lọc AI theo lớp; thông báo "Chưa xác định được nội dung tích hợp phù hợp"; điều kiện không thiết bị; thông báo thiếu tài liệu cho cấp học; loại mục chưa xác minh; phân loại rà soát; quét mã nguồn không có địa chỉ API AI hay API Key |
 
 Dữ liệu dùng trong kiểm thử NLS là **dữ liệu giả lập, ghi rõ chỉ dùng để kiểm thử**. Đó không phải mã chính thức, và ứng dụng không chứa dữ liệu này.
 
 ## 3. Kiểm thử đầu-cuối – `npm run e2e` (Playwright + Chromium, trên bản build production)
 
-**Kết quả: 18/18 đạt.** (Kịch bản mới: chỉ nhập chủ đề ở trang Giáo dục → 6 mục tự chọn đi vào câu lệnh, tắt gợi ý thì câu lệnh không còn dùng gợi ý; ảnh phong cảnh tự chọn 24mm, 16:9.) Kết quả chi tiết được ghi vào `e2e-report.json` mỗi lần chạy.
+**Kết quả: 19/19 đạt.** (Thêm kịch bản SKKN đơn giản: không hiện 9 bước; chỉ nhập tên + giải pháp là có câu lệnh; chọn "dự kiến" thì câu lệnh ghi DỰ KIẾN và ẩn ô kết quả; chuyển sang chế độ đầy đủ được.) (Kịch bản mới: chỉ nhập chủ đề ở trang Giáo dục → 6 mục tự chọn đi vào câu lệnh, tắt gợi ý thì câu lệnh không còn dùng gợi ý; ảnh phong cảnh tự chọn 24mm, 16:9.) Kết quả chi tiết được ghi vào `e2e-report.json` mỗi lần chạy.
 
 | # | Kịch bản | Kết quả |
 |---|---|---|
