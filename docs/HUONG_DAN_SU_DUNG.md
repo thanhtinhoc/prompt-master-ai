@@ -11,7 +11,7 @@
 
 ## Quy trình chung
 
-1. Nhập ý tưởng hoặc điền các trường của chức năng.
+1. Chỉ cần nhập **chủ đề / ý tưởng**. Các mục còn lại không bắt buộc (xem phần "Gợi ý tốt nhất" bên dưới).
 2. Xem câu lệnh ở khung phải:
    - **A. Prompt dùng ngay** do quy tắc cục bộ tạo.
    - **B. Prompt nhờ AI tối ưu** là meta-prompt để bạn gửi sang AI bên ngoài.
@@ -21,6 +21,17 @@
    - Nếu không sao chép được, ứng dụng hiện hộp văn bản để bạn tự chọn và sao chép.
 5. Dán kết quả AI về bằng nút **"Dán kết quả AI"** để lưu cùng câu lệnh trong Lịch sử.
 6. Xuất tệp TXT / MD / JSON / DOCX / PDF khi cần.
+
+## Gợi ý tốt nhất (tự chọn cho mục để trống)
+
+Ở các trang Văn bản, Âm thanh, Lập trình, Giáo dục, Nghiên cứu, Word/Excel/PowerPoint, Poster, Tạo ảnh và Tạo video, bạn chỉ cần gõ chủ đề. Ứng dụng tự chọn giá trị phù hợp nhất cho các mục còn trống và đưa thẳng vào câu lệnh. Ví dụ, gõ *Bài "Phân số thập phân" – Toán lớp 5*, ứng dụng tự chọn: Tiểu học, Lớp 5, môn Toán, 1 tiết (35 phút), khung Công văn 2345.
+
+- Khung màu xanh **"Đã tự chọn … mục tốt nhất"** liệt kê từng giá trị kèm lý do.
+- Các mục chi tiết được thu gọn. Mở ra để xem: ô trống hiện chữ mờ *"Tự động: …"*. Gõ vào ô để thay giá trị khác; giá trị bạn tự điền luôn được giữ nguyên.
+- **Điền gợi ý vào ô để sửa**: chép các gợi ý vào ô để bạn chỉnh từng mục.
+- **Tự dùng gợi ý cho mục để trống**: tắt đi nếu không muốn dùng gợi ý.
+
+Gợi ý được chọn theo quy tắc cài sẵn trong ứng dụng, chạy offline, không dùng AI. Ứng dụng **không** gợi ý thông tin thực tế như tên cơ quan, người ký, căn cứ pháp lý, bộ sách, yêu cầu cần đạt, số liệu hay mã nguồn. Bạn tự điền các mục này nếu cần; mục để trống được đưa vào danh sách cần bổ sung. Khi chỉnh sửa ảnh có sẵn, ứng dụng không tự thêm thiết lập máy ảnh hay phong cách, để tránh làm thay đổi ảnh gốc.
 
 ## Tạo Prompt thông minh
 

@@ -4,9 +4,9 @@ import { META_MODE_LABELS } from '../engine/meta';
 import { Card, Check, Chips, Field, Select, Toggle } from '../ui/kit';
 import { Settings2, Globe2 } from 'lucide-react';
 
-export function LevelStyleCard({ level, styles, onLevel, onStyles, children }: { level: Level; styles: StyleOption[]; onLevel: (l: Level) => void; onStyles: (s: StyleOption[]) => void; children?: React.ReactNode }) {
+export function LevelStyleCard({ level, styles, onLevel, onStyles, children, collapsed }: { level: Level; styles: StyleOption[]; onLevel: (l: Level) => void; onStyles: (s: StyleOption[]) => void; children?: React.ReactNode; collapsed?: boolean }) {
   return (
-    <Card title="Mức độ và phong cách" icon={<Settings2 size={16} />}>
+    <Card title="Mức độ và phong cách" icon={<Settings2 size={16} />} collapsible={collapsed} defaultOpen={!collapsed} subtitle={collapsed ? `Đang dùng: ${LEVEL_LABEL[level]}${styles.length ? ` · ${styles.length} phong cách` : ''}` : undefined}>
       <div className="space-y-3">
         <Field label="Mức độ chi tiết của câu lệnh">
           <Chips options={(Object.keys(LEVEL_LABEL) as Level[]).map((id) => ({ id, label: LEVEL_LABEL[id] }))} value={[level]} onChange={(v) => onLevel(v[0])} />

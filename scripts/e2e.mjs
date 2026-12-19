@@ -107,6 +107,24 @@ await test('Bản nháp tự lưu và còn sau khi tải lại trang', async () 
   assert(/phụ huynh lớp 5A/.test(v), 'Bản nháp bị mất sau khi tải lại');
 });
 
+await test('Gợi ý tốt nhất: chỉ nhập chủ đề, các mục còn lại tự chọn và đi vào câu lệnh; tắt được', async () => {
+  await page.goto(`${BASE}#/education`);
+  await page.getByPlaceholder('Ví dụ: Bài "Phân số thập phân" – Toán lớp 5').fill('Bài "Phân số thập phân" – Toán lớp 5');
+  await page.getByText('Đã tự chọn 6 mục tốt nhất cho bạn').waitFor({ timeout: 5000 });
+  let a = await page.getByLabel('Prompt dùng ngay').inputValue();
+  assert(/Cấp học: Tiểu học/.test(a) && /Môn học: Toán/.test(a) && /35 phút/.test(a) && /Công văn 2345/.test(a), 'Gợi ý chưa đi vào câu lệnh');
+  await page.getByText('Tự dùng gợi ý cho mục để trống').click();
+  await page.waitForTimeout(300);
+  a = await page.getByLabel('Prompt dùng ngay').inputValue();
+  assert(!/Công văn 2345/.test(a), 'Tắt gợi ý nhưng câu lệnh vẫn dùng gợi ý');
+  await page.getByText('Tự dùng gợi ý cho mục để trống').click();
+  await page.goto(`${BASE}#/image`);
+  await page.getByPlaceholder('Một cô giáo trẻ đang giảng bài bên bảng đen').fill('Phong cảnh ruộng bậc thang Mù Cang Chải mùa lúa chín');
+  await page.waitForTimeout(400);
+  a = await page.getByLabel('Prompt dùng ngay').inputValue();
+  assert(/24mm/.test(a) && /16:9/.test(a) && !/sản phẩm/.test(a), 'Gợi ý ảnh phong cảnh chưa đúng');
+});
+
 await test('Dự án mẫu nhiều cảnh: tạo, mở phân cảnh, mỗi cảnh chứa mô tả nhân vật đầy đủ', async () => {
   await page.goto(`${BASE}#/projects`);
   await page.getByRole('button', { name: 'Tạo dự án mẫu' }).click();
