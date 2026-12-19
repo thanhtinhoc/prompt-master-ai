@@ -8,5 +8,5 @@ MAKENSIS=$(command -v makensis || echo "$NSIS_HOME/linux/makensis")
 export NSISDIR="$NSIS_HOME"
 OUT="$PWD/release/PromptMasterAI-CaiDat-$VERSION.exe"
 rm -f "$OUT"
-(cd build && "$MAKENSIS" -V2 -INPUTCHARSET UTF8 -DVERSION="$VERSION" -DSRCDIR="$PWD/../release/win-unpacked" -DOUTFILE="$OUT" installer.nsi)
+(cd build && "$MAKENSIS" -V2 -INPUTCHARSET UTF8 -DVERSION="$VERSION" -DSRCDIR="$PWD/../release/win-unpacked" -DOUTFILE="$OUT" pm-linux-installer.nsi)
 ls -la "$OUT"
